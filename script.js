@@ -14,8 +14,8 @@ console.log(countVowels("abracadabra")); // mencetak jumlah huruf vokal pada str
 
 // latihan 1
 function isPalindrome(kata) { // untuk mengecek apakah kata adalah palindrom
-    kata = kata.toLowerCase().replace(/[^a-z0-9]/g, ''); // menghapus semua karakter selain huruf dan angka
-    return kata === kata.split("").reverse().join("");  // jika kata dibalik sama dengan kata asli, maka kata adalah palindrom
+  kata = kata.toLowerCase().replace(/[^a-z0-9]/g, ''); // menghapus semua karakter selain huruf dan angka
+  return kata === kata.split("").reverse().join("");  // jika kata dibalik sama dengan kata asli, maka kata adalah palindrom
 }
 
 console.log(isPalindrome("katak")); // true
@@ -23,4 +23,20 @@ console.log(isPalindrome("KASUR RUSAK")); // true
 console.log(isPalindrome("rusak")); // false
 console.log(isPalindrome("A man, a plan, a canal: Panama")); // true
 
-// latihan 2
+// latihan Chaos Palindrome
+// function p(a){let b=a.toLowerCase().replace(/[^a-z0-9]/g,"");let c=b.split("").reverse().join("");return b==c}console.log(p("Kasur ini rusak"));console.log(p("Hello World"));console.log(p("12321"));
+
+// refactor Chaos Palindrome
+function palindromeChaos(input){ // untuk ngecek apakah input adalah palindrome
+  let normalized=input
+    .toLowerCase() // mengubah semua huruf menjadi huruf kecil
+    .replace(/[^\p{L}\p{N}]/gu, ""); // menghapus semua angka dan simbol
+
+  let reversed = [...normalized].reverse().join(""); // membalik string
+  
+  return normalized === reversed; // jika string dibalik sama dengan string asli, maka string adalah palindrome
+}
+  
+console.log(palindromeChaos("Kasur ini rusak")); // true
+console.log(palindromeChaos("Hello World")); // false
+console.log(palindromeChaos("12321")); // true
