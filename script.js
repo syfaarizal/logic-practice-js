@@ -40,3 +40,22 @@ function palindromeChaos(input){ // untuk ngecek apakah input adalah palindrome
 console.log(palindromeChaos("Kasur ini rusak")); // true
 console.log(palindromeChaos("Hello World")); // false
 console.log(palindromeChaos("12321")); // true
+
+console.log(x); // ini akan menampilkan undefined karena x diangkat (hoisting) ke atas, tetapi nilainya belum dideklarasikan
+var x = 5; 
+
+{
+  let y = 10;
+  console.log(y);
+}
+// console.log(y); // ini akan error karena y tidak dideklarasikan di luar blok
+
+sayHello();
+function sayHello() {
+  console.log("Hello World!"); // ini akan dieksekusi karena sayHello sudah dideklarasikan sebelum dipanggil
+}
+
+sayBye();
+var sayBye = function() {
+  console.log("Bye!"); // ini tidak akan dieksekusi karena sayBye belum dideklarasikan, karena var tidak mengangkat fungsi dan hanya mengangkat deklarasi variabel
+};
